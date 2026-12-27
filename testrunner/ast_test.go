@@ -6,6 +6,7 @@ import (
 )
 
 func TestGetFuncCode(t *testing.T) {
+	dataDir := filepath.Join("testdata", "ast")
 	tests := []struct {
 		name     string
 		testName string
@@ -15,13 +16,13 @@ func TestGetFuncCode(t *testing.T) {
 		{
 			name:     "valid call",
 			testName: "TestNonSubtest",
-			testFile: filepath.Join("testdata", "concept", "conditionals", "conditionals_test.go"),
+			testFile: filepath.Join(dataDir, "conditionals", "conditionals_test.go"),
 			code:     "func TestNonSubtest(t *testing.T) {\n\t// comments should be included\n\tfmt.Println(\"the whole block\")\n\tfmt.Println(\"should be returned\")\n}",
 		},
 		{
 			name:     "invalid test file",
 			testName: "TestNonSubtest",
-			testFile: filepath.Join("testdata", "concept", "conditionals", "conditionals_missing.go"),
+			testFile: filepath.Join(dataDir, "conditionals", "conditionals_missing.go"),
 			code:     "",
 		},
 	}
