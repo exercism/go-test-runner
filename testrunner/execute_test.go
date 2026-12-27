@@ -57,7 +57,7 @@ func TestRunTests_RuntimeError(t *testing.T) {
 
 func TestRunTests_RaceDetector(t *testing.T) {
 
-	input_dir := filepath.Join("testdata", "practice", "race")
+	input_dir := filepath.Join("testdata", "race")
 	cmdres, ok := runTests(input_dir, []string{"-race"})
 	if !ok {
 		fmt.Printf("race detector test expected to return ok: %s", cmdres.String())
