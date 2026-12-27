@@ -34,8 +34,12 @@ for test_dir in tests/*; do
     #   -e "s~${test_dir_path}~/solution~g" \
     #   "${results_file_path}"
 
-    echo "${test_dir_name}: comparing results.json to expected_results.json"
-    diff "${results_file_path}" "${expected_results_file_path}" || exit_code=1
+    if [ "$1" = "update" ]; then
+        cp "${results_file_path}" "${expected_results_file_path}"
+    else
+        echo "${test_dir_name}: comparing results.json to expected_results.json"
+        diff "${expected_results_file_path}" "${results_file_path}" || exit_code=1
+    fi
 done
 
 exit "${exit_code}"
