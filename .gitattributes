@@ -1,0 +1,2 @@
+# Mark test output as generated files.
+tests/*/expected_results.json linguist-generated
