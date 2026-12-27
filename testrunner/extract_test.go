@@ -38,6 +38,7 @@ func TestSplitTestName(t *testing.T) {
 }
 
 func TestFindTestFile(t *testing.T) {
+	dataDir := filepath.Join("testdata", "extract")
 	tests := []struct {
 		name     string
 		codePath string
@@ -45,13 +46,13 @@ func TestFindTestFile(t *testing.T) {
 	}{
 		{
 			name:     "found single test file",
-			codePath: filepath.Join("testdata", "practice", "passing"),
-			fileName: []string{filepath.Join("testdata", "practice", "passing", "passing_test.go")},
+			codePath: filepath.Join(dataDir, "passing"),
+			fileName: []string{filepath.Join(dataDir, "passing", "passing_test.go")},
 		},
 		{
 			name:     "found correct test file if there are two",
-			codePath: filepath.Join("testdata", "concept", "conditionals"),
-			fileName: []string{filepath.Join("testdata", "concept", "conditionals", "conditionals_test.go")},
+			codePath: filepath.Join(dataDir, "conditionals"),
+			fileName: []string{filepath.Join(dataDir, "conditionals", "conditionals_test.go")},
 		},
 	}
 	for _, tt := range tests {
@@ -65,7 +66,8 @@ func TestFindTestFile(t *testing.T) {
 }
 
 func TestExtractTestCode(t *testing.T) {
-	tf := filepath.Join("testdata", "concept", "conditionals", "conditionals_test.go")
+	dataDir := filepath.Join("testdata", "extract")
+	tf := filepath.Join(dataDir, "conditionals", "conditionals_test.go")
 	rootLevelTests := FindAllRootLevelTests([]string{tf})
 	rootLevelTestsMap := ConvertToMapByTestName(rootLevelTests)
 	tests := []struct {
@@ -179,7 +181,7 @@ func TestExtractTestCode(t *testing.T) {
 		}, {
 			name:     "missing / not found subtest",
 			testName: "TestParseCard/parse_missing_subtests",
-			testFile: filepath.Join("testdata", "concept", "conditionals", "conditionals_test.go"),
+			testFile: filepath.Join(dataDir, "conditionals", "conditionals_test.go"),
 			code: `func TestParseCard(t *testing.T) {
 	tests := []struct {
 		name string
