@@ -47,6 +47,7 @@ var regexReplacements = []struct {
 }
 
 func TestIntegration(t *testing.T) {
+    dataDir := filepath.Join("testrunner", "testdata", "integration")
 	tests := []struct {
 		inputDir string
 		expected string
@@ -54,50 +55,50 @@ func TestIntegration(t *testing.T) {
 		{
 			// This test case covers the case the code under test does not compile,
 			// i.e. "go build ." would fail.
-			inputDir: filepath.Join("testrunner", "testdata", "practice", "broken"),
-			expected: filepath.Join("testrunner", "testdata", "expected", "broken.json"),
+			inputDir: filepath.Join(dataDir, "practice", "broken"),
+			expected: filepath.Join(dataDir, "expected", "broken.json"),
 		},
 		{
 			// This test case covers the case that the test code does not compile,
 			// i.e. "go build ." would succeed but "go test" returns compilation errors.
-			inputDir: filepath.Join("testrunner", "testdata", "practice", "missing_func"),
-			expected: filepath.Join("testrunner", "testdata", "expected", "missing_func.json"),
+			inputDir: filepath.Join(dataDir, "practice", "missing_func"),
+			expected: filepath.Join(dataDir, "expected", "missing_func.json"),
 		},
 		{
-			inputDir: filepath.Join("testrunner", "testdata", "practice", "broken_import"),
-			expected: filepath.Join("testrunner", "testdata", "expected", "broken_import.json"),
+			inputDir: filepath.Join(dataDir, "practice", "broken_import"),
+			expected: filepath.Join(dataDir, "expected", "broken_import.json"),
 		},
 		{
-			inputDir: filepath.Join("testrunner", "testdata", "practice", "passing"),
-			expected: filepath.Join("testrunner", "testdata", "expected", "passing.json"),
+			inputDir: filepath.Join(dataDir, "practice", "passing"),
+			expected: filepath.Join(dataDir, "expected", "passing.json"),
 		},
 		{
-			inputDir: filepath.Join("testrunner", "testdata", "practice", "pkg_level_error"),
-			expected: filepath.Join("testrunner", "testdata", "expected", "pkg_level_error.json"),
+			inputDir: filepath.Join(dataDir, "practice", "pkg_level_error"),
+			expected: filepath.Join(dataDir, "expected", "pkg_level_error.json"),
 		},
 		{
-			inputDir: filepath.Join("testrunner", "testdata", "practice", "separate_cases_file"),
-			expected: filepath.Join("testrunner", "testdata", "expected", "separate_cases_file.json"),
+			inputDir: filepath.Join(dataDir, "practice", "separate_cases_file"),
+			expected: filepath.Join(dataDir, "expected", "separate_cases_file.json"),
 		},
 		{
-			inputDir: filepath.Join("testrunner", "testdata", "practice", "failing"),
-			expected: filepath.Join("testrunner", "testdata", "expected", "failing.json"),
+			inputDir: filepath.Join(dataDir, "practice", "failing"),
+			expected: filepath.Join(dataDir, "expected", "failing.json"),
 		},
 		{
-			inputDir: filepath.Join("testrunner", "testdata", "concept", "auto_assigned_task_ids"),
-			expected: filepath.Join("testrunner", "testdata", "expected", "auto_assigned_task_ids.json"),
+			inputDir: filepath.Join(dataDir, "concept", "auto_assigned_task_ids"),
+			expected: filepath.Join(dataDir, "expected", "auto_assigned_task_ids.json"),
 		},
 		{
-			inputDir: filepath.Join("testrunner", "testdata", "concept", "explicit_task_ids"),
-			expected: filepath.Join("testrunner", "testdata", "expected", "explicit_task_ids.json"),
+			inputDir: filepath.Join(dataDir, "concept", "explicit_task_ids"),
+			expected: filepath.Join(dataDir, "expected", "explicit_task_ids.json"),
 		},
 		{
-			inputDir: filepath.Join("testrunner", "testdata", "concept", "missing_task_ids"),
-			expected: filepath.Join("testrunner", "testdata", "expected", "missing_task_ids.json"),
+			inputDir: filepath.Join(dataDir, "concept", "missing_task_ids"),
+			expected: filepath.Join(dataDir, "expected", "missing_task_ids.json"),
 		},
 		{
-			inputDir: filepath.Join("testrunner", "testdata", "concept", "non_executed_tests"),
-			expected: filepath.Join("testrunner", "testdata", "expected", "non_executed_tests.json"),
+			inputDir: filepath.Join(dataDir, "concept", "non_executed_tests"),
+			expected: filepath.Join(dataDir, "expected", "non_executed_tests.json"),
 		},
 	}
 
