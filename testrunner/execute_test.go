@@ -19,7 +19,7 @@ const version = 3
 */
 
 func TestRunTests_RuntimeError(t *testing.T) {
-	input_dir := filepath.Join("testdata", "practice", "runtime_error")
+	input_dir := filepath.Join("testdata", "runtime_error")
 
 	cmdres, ok := runTests(input_dir, nil)
 	if !ok {

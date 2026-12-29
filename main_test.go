@@ -12,7 +12,7 @@ import (
 func ExampleMain() {
 	os.Args = []string{
 		"path",
-		filepath.Join("testrunner", "testdata", "practice", "passing"),
+		filepath.Join("testrunner", "testdata", "integration", "practice", "passing"),
 		"outdir",
 	}
 	main()
