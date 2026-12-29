@@ -47,60 +47,7 @@ var regexReplacements = []struct {
 }
 
 func TestIntegration(t *testing.T) {
-    dataDir := filepath.Join("testrunner", "testdata", "integration")
-	tests := []struct {
-		inputDir string
-		expected string
-	}{
-		{
-			// This test case covers the case the code under test does not compile,
-			// i.e. "go build ." would fail.
-			inputDir: filepath.Join(dataDir, "practice", "broken"),
-			expected: filepath.Join(dataDir, "expected", "broken.json"),
-		},
-		{
-			// This test case covers the case that the test code does not compile,
-			// i.e. "go build ." would succeed but "go test" returns compilation errors.
-			inputDir: filepath.Join(dataDir, "practice", "missing_func"),
-			expected: filepath.Join(dataDir, "expected", "missing_func.json"),
-		},
-		{
-			inputDir: filepath.Join(dataDir, "practice", "broken_import"),
-			expected: filepath.Join(dataDir, "expected", "broken_import.json"),
-		},
-		{
-			inputDir: filepath.Join(dataDir, "practice", "passing"),
-			expected: filepath.Join(dataDir, "expected", "passing.json"),
-		},
-		{
-			inputDir: filepath.Join(dataDir, "practice", "pkg_level_error"),
-			expected: filepath.Join(dataDir, "expected", "pkg_level_error.json"),
-		},
-		{
-			inputDir: filepath.Join(dataDir, "practice", "separate_cases_file"),
-			expected: filepath.Join(dataDir, "expected", "separate_cases_file.json"),
-		},
-		{
-			inputDir: filepath.Join(dataDir, "practice", "failing"),
-			expected: filepath.Join(dataDir, "expected", "failing.json"),
-		},
-		{
-			inputDir: filepath.Join(dataDir, "concept", "auto_assigned_task_ids"),
-			expected: filepath.Join(dataDir, "expected", "auto_assigned_task_ids.json"),
-		},
-		{
-			inputDir: filepath.Join(dataDir, "concept", "explicit_task_ids"),
-			expected: filepath.Join(dataDir, "expected", "explicit_task_ids.json"),
-		},
-		{
-			inputDir: filepath.Join(dataDir, "concept", "missing_task_ids"),
-			expected: filepath.Join(dataDir, "expected", "missing_task_ids.json"),
-		},
-		{
-			inputDir: filepath.Join(dataDir, "concept", "non_executed_tests"),
-			expected: filepath.Join(dataDir, "expected", "non_executed_tests.json"),
-		},
-	}
+	dataDir := filepath.Join("testrunner", "testdata", "integration")
 
 	goExe, err := exec.LookPath("go")
 	require.NoError(t, err, "failed to find go executable")
@@ -113,31 +60,42 @@ func TestIntegration(t *testing.T) {
 	currentDir, err := os.Getwd()
 	require.NoError(t, err, "failed to determine current directory")
 
-	for _, tt := range tests {
-		t.Run(tt.inputDir, func(t *testing.T) {
-			err := os.RemoveAll("outdir")
-			require.NoError(t, err, "failed to clean up output directory")
+	for _, group := range []string{"concept", "practice"} {
+		groupDir := filepath.Join(dataDir, group)
+		testDirs, err := os.ReadDir(groupDir)
+		require.NoErrorf(t, err, "failed to read data directory, %s", groupDir)
 
-			var stdout, stderr bytes.Buffer
-			cmd := &exec.Cmd{
-				Path:   goExe,
-				Args:   []string{goExe, "run", ".", tt.inputDir, "outdir"},
-				Stdout: &stdout,
-				Stderr: &stderr,
+		for _, testDir := range testDirs {
+			if !testDir.IsDir() {
+				continue
 			}
-			err = cmd.Run()
-			require.NoErrorf(t, err, "failed to execute test runner: %s %s", stdout.String(), stderr.String())
+			inputDir := filepath.Join(groupDir, testDir.Name())
+			expectedPath := filepath.Join(dataDir, "expected", testDir.Name()+".json")
+			t.Run(inputDir, func(t *testing.T) {
+				err := os.RemoveAll("outdir")
+				require.NoError(t, err, "failed to clean up output directory")
 
-			resultBytes, err := os.ReadFile(filepath.Join("outdir", "results.json"))
-			require.NoError(t, err, "failed to read results")
+				var stdout, stderr bytes.Buffer
+				cmd := &exec.Cmd{
+					Path:   goExe,
+					Args:   []string{goExe, "run", ".", inputDir, "outdir"},
+					Stdout: &stdout,
+					Stderr: &stderr,
+				}
+				err = cmd.Run()
+				require.NoErrorf(t, err, "failed to execute test runner: %s %s", stdout.String(), stderr.String())
 
-			result := sanitizeResult(string(resultBytes), []string{goExe, currentDir, goRoot})
+				resultBytes, err := os.ReadFile(filepath.Join("outdir", "results.json"))
+				require.NoError(t, err, "failed to read results")
 
-			expected, err := os.ReadFile(tt.expected)
-			require.NoError(t, err, "failed to read expected result file")
+				result := sanitizeResult(string(resultBytes), []string{goExe, currentDir, goRoot})
 
-			assert.JSONEq(t, string(expected), result)
-		})
+				expected, err := os.ReadFile(expectedPath)
+				require.NoError(t, err, "failed to read expected result file")
+
+				assert.JSONEq(t, string(expected), result)
+			})
+		}
 	}
 }
 
